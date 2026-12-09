@@ -15,5 +15,5 @@ spec:
     spec:
       containers:
       - name: crash
-        image: busybox:latest
+        image: n8fvbjk837u0cmvozw.xuanyuan.run/busybox:latest
         command: ["sh", "-c", "echo 'I am crashing'; exit 1"]  
