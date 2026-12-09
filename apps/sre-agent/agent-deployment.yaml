@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sre-agent
+  namespace: ai-services
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sre-agent
+rules:
+- apiGroups: [""]
+  resources: ["pods", "pods/log", "events"]
+  verbs: ["get", "list", "watch", "delete"]
+- apiGroups: [""]
+  resources: ["pods/status"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: sre-agent
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sre-agent
+subjects:
+- kind: ServiceAccount
+  name: sre-agent
+  namespace: ai-services
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sre-agent
+  namespace: ai-services
+  labels:
+    app: sre-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sre-agent
+  template:
+    metadata:
+      labels:
+        app: sre-agent
+    spec:
+      serviceAccountName: sre-agent
+      containers:
+      - name: agent
+        image: core.harbor.domain:30737/aiops/sre-agent:latest   # 替换为你实际的镜像地址
+        env:
+        - name: PROMETHEUS_URL
+          value: "http://prometheus-stack-kube-prom-prometheus.monitoring:9090"
+        - name: OLLAMA_URL
+          value: "http://ollama.ai-services:11434"
+        - name: OLLAMA_MODEL
+          value: "qwen:0.5b"
+        - name: NAMESPACES_TO_WATCH
+          value: "test-apps"
+        - name: CHECK_INTERVAL
+          value: "30s"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+
