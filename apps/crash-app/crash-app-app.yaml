@@ -6,8 +6,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Yao-2005/sre-agent-gitops.git
-    targetRevision: HEAD
+    repoURL: https://github.com/xxq12345653/SRE-Agent.git
+    targetRevision: main
     path: apps/crash-app
   destination:
     server: https://kubernetes.default.svc
