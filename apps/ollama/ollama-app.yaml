@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ollama
+  namespace: argocd
+spec:
+  project: default
+  source: 
+    repoURL: https://github.com/xxq12345653/SRE-Agent.git
+    targetRevision: main
+    path: apps/ollama
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ai-services
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+
