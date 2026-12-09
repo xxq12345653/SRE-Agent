@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/xxq12345653/SRE-Agent.git
-    targetRevision: HEAD
+    targetRevision: main
     path: apps/sre-agent
   destination:
     server: https://kubernetes.default.svc
